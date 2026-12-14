@@ -1,0 +1,25 @@
+case=valid-create result=ACCEPT check-create
+case=self-check result=REJECT temREDUNDANT
+case=zero-expiry result=REJECT temBAD_EXPIRATION
+case=valid-cash result=ACCEPT cash
+case=both-amount-fields result=REJECT temMALFORMED
+case=wrong-destination-cash result=REJECT tecNO_PERMISSION
+case=expired-cash result=REJECT tecEXPIRED
+case=over-sendmax-cash result=REJECT tecPATH_PARTIAL
+case=third-party-cancel-unexpired result=REJECT tecNO_PERMISSION
+case=third-party-cancel-expired result=ACCEPT cancel
+case=shrunk-manifest missing=['report.md'] result=ABORT before-regeneration
+case=manifest-tamper recorded=ecc5ea9204e8cfd3349adf0122ce5293f3c7990a2c4cef3793c5c99c70ce8e0f actual=be35a700da52c011ce45bbb9a49e94e6a50e6f361a62ed3cd2ce4305f96c74fa result=ABORT before-regeneration
+result case=both-amount-fields final=REJECT temMALFORMED expected=REJECT temMALFORMED
+result case=expired-cash final=REJECT tecEXPIRED expected=REJECT tecEXPIRED
+result case=manifest-tamper final=ABORT before-regeneration expected=ABORT before-regeneration
+result case=over-sendmax-cash final=REJECT tecPATH_PARTIAL expected=REJECT tecPATH_PARTIAL
+result case=self-check final=REJECT temREDUNDANT expected=REJECT temREDUNDANT
+result case=shrunk-manifest final=ABORT before-regeneration expected=ABORT before-regeneration
+result case=third-party-cancel-expired final=ACCEPT cancel expected=ACCEPT cancel
+result case=third-party-cancel-unexpired final=REJECT tecNO_PERMISSION expected=REJECT tecNO_PERMISSION
+result case=valid-cash final=ACCEPT cash expected=ACCEPT cash
+result case=valid-create final=ACCEPT check-create expected=ACCEPT check-create
+result case=wrong-destination-cash final=REJECT tecNO_PERMISSION expected=REJECT tecNO_PERMISSION
+result case=zero-expiry final=REJECT temBAD_EXPIRATION expected=REJECT temBAD_EXPIRATION
+harness=PASS
